@@ -1,0 +1,74 @@
+Create a full-featured content moderation system where users submit, review, flag, and moderate different content types in real-time. The app's interfaces use shadcn/ui (no direct JSX requirement—install and compose shadcn/ui components as per its pattern) and the logic leverages Next.js’s App Router, API directory, middlewares, server-side actions, and modern React features.
+
+Core  Features
+1. Authentication & Roles
+
+    Email/password and OAuth logins via NextAuth (API route integration).
+
+    Role-based routing and UI flows (submitter, moderator, reviewer, admin) using middleware for route protection and API guard logic.
+
+2. Submission & Moderation Queue
+
+    Submit content (text, images, URLs) via shadcn/ui forms.
+
+    Use Next.js API routes for all submission, moderation, status update, and deletion operations.
+
+    All forms/components are built using shadcn/ui for accessibility and consistency.
+
+3. Real-Time Updates
+
+    Implement WebSocket connection or SSE (via API route handler or external service) for live moderation queue status across users (new submissions, status changes, reviewer activity).
+
+    Optimistic UI: show local changes before server ack, then reconcile state with backend.
+
+4. Complex Search, Filtering, and Sorting
+
+    Multi-field filtering/searching, tag-based queries, and advanced sorting implemented on server-side API endpoints for large queue efficiency.
+
+    Fetch paginated results using fetch/axios or React Query from Next.js API endpoints.
+
+5. Custom API Directory & Server Actions
+
+    API directory (e.g., /api/moderation/*, /api/search, /api/user-preferences) with:
+
+        Strong input validation (schema-powered, e.g., Zod).
+
+        Auth guards, RBAC, and rate limiting per endpoint.
+
+        Audit logging (record all moderation actions via a dedicated API and DB model).
+
+    Use Next.js server actions for sensitive operations requiring direct DB access or complex mutation logic.
+
+6. Content Detail & Moderation Process
+
+    Dynamic routes for content detail and moderation decision/history (/queue/[contentId]).
+
+    Moderation action sheets/modal dialogs (approve, reject, escalate, comment), all using shadcn/ui components.
+
+    Animated shadcn/ui toasts or banners for user feedback and real-time result reporting.
+
+7. Notifications & Preferences
+
+    Real-time and async email push notifications on moderation events using API + external email provider.
+
+    User preference management (saved filters, notification settings) using API endpoints and durable storage.
+
+8. Advanced Full Stack Topics
+
+    API endpoints for analytics/metrics (per moderator or per queue) using Mongo/Postgres with aggregation queries.
+
+    File upload API (for image content) using Next.js server actions or specialized routes.
+
+    Middleware for rate limiting, CORS, secured headers for all APIs.
+
+    SSR/ISR/React Server Components for SEO-based or public moderation views (recent/interesting submissions).
+
+9. Testing, Types & Accessibility
+
+    Built-in TypeScript with strong types and validation front-to-back.
+
+    Use accessibility props and patterns (shadcn/ui and Next.js best practices). create dashboard for this using typescript next shadcn and tailwind app router and NextAuth ka use karna hai
+authentication ke liye
+client data fetching, caching ke liye SWR library ka use karna hai server actions ka use karna hai..
+hooks ka nahi karna hai direct.. again bol raha hu.. server actions ka
+forms ke sath ye points dyan me rakh ke bnao
